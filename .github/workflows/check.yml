@@ -39,10 +39,10 @@ jobs:
       GATEWAY_COMMIT: 723d752d47509939aa6124728be84e63f07167ef
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check out gateway at the fixture's pinned commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: bookchaowalit/platform-ai-gateway-api
           ref: ${{ env.GATEWAY_COMMIT }}
@@ -54,14 +54,15 @@ jobs:
           python3 -c "import json,sys; pin=json.load(open('fixtures/gates/provider-neutral-parity.json'))['sources']['gateway']['commit']; sys.exit(0 if pin == '${GATEWAY_COMMIT}' else f'fixture pins {pin}, workflow pins ${GATEWAY_COMMIT}')"
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
         with:
           python-version: "3.12"
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
+          package-manager-cache: false
 
       - name: Install gateway dev dependencies (tsx)
         run: npm ci --ignore-scripts --no-audit --no-fund
