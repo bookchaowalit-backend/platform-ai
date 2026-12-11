@@ -1,0 +1,5 @@
+# Gitleaks findings reviewed and accepted as false positives (one fingerprint per line).
+# fixtures/gates/provider-neutral-parity.json:45 is the SHA-256 of
+# architecture-docs systems/ai-data/ai-api-evaluation-plan.md at the pinned commit
+# (sources.evaluation_plan.files; scripts/ai_parity.py checks it), not a credential.
+17f0e76fb6e9777db07581c7b56ed6ab7601f27b:fixtures/gates/provider-neutral-parity.json:generic-api-key:45
