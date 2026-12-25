@@ -1,6 +1,6 @@
 # 15 — CI/CD pipeline
 
-workflow เดียว `.github/workflows/check.yml` (name `Check`) ไม่มี CD — ไม่มี deploy job ใด ๆ
+workflow หลัก `.github/workflows/check.yml` (name `Check`, แผนภาพด้านล่าง) และ `.github/workflows/ci.yml` (name `CI`) ที่รัน `bash scripts/check.sh` อย่างเดียวบน push / pull_request เข้า `main` ไม่มี CD — ไม่มี deploy job ใด ๆ
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
   J1 & J2 & J3 --> R["Run result (no deploy)"]
 ```
 
-Sources: `.github/workflows/check.yml`, platform-ci-workflows `.github/workflows/ci-python.yml` and `security.yml` @ `87dc5e1c` (steps Lint `if: inputs.lint-command != ''`, Typecheck skipped because `typecheck-command: ""`, PostgreSQL `if: inputs.postgres` not set, default runner `"ubuntu-24.04"`), `gh run view` of the latest run (7 jobs success, 2026-10-22)
+Sources: `.github/workflows/check.yml`, `.github/workflows/ci.yml`, platform-ci-workflows `.github/workflows/ci-python.yml` and `security.yml` @ `87dc5e1c` (steps Lint `if: inputs.lint-command != ''`, Typecheck skipped because `typecheck-command: ""`, PostgreSQL `if: inputs.postgres` not set, default runner `"ubuntu-24.04"`), `gh run view` of the latest run (7 jobs success, 2026-10-22)
 
 หมายเหตุ: ไม่มี `needs:` ระหว่าง jobs ทั้งสามรันขนาน `format-check: false` และไม่มี typecheck ตาม comment "follow-up" ใน workflow
 
