@@ -1,6 +1,8 @@
 # 04 — Traceability (RTM)
 
-ไม่มี `specs/` ใน repo requirement มาจาก `PRODUCT.md` (Purpose / Measures), `README.md` "Migration gate", `contract.json` `migration_gates` และ gate doc BOO-145 ไม่มี release/tag; "release" = merge เข้า `main` ที่ผ่าน workflow `Check`
+เกณฑ์ตรวจรับของ R1–R7 และ R9 อยู่ใน [`specs/001-baseline/spec.md`](../../specs/001-baseline/spec.md) (AC-1 ถึง AC-12) ส่วน R8 และ R10 ยังไม่มี test จึงไม่มีเกณฑ์
+
+Requirement มาจาก `PRODUCT.md` (Purpose / Measures), `README.md` "Migration gate", `contract.json` `migration_gates` และ gate doc BOO-145 ไม่มี release/tag; "release" = merge เข้า `main` ที่ผ่าน workflow `Check`
 
 | Req ID | Requirement (source) | Code module | Test file | CI / workflow |
 |---|---|---|---|---|
