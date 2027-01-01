@@ -40,8 +40,9 @@ Checked by [`scripts/check.py`](../../scripts/check.py); tests are in
   - `test_missing_schema_is_reported`
 - **AC-4 (R1)**: Rules the schema cannot express also hold: the platform does not
   depend on itself, the implementation repository is on the allowed list,
-  `source_path` equals the first `source_paths` entry, and interface ids are
-  unique.
+  `source_path` equals the first entry when `source_paths` has entries, and
+  interface ids are unique. (The script skips the path rule when `source_paths`
+  is omitted and expects `none` when it is empty; no test covers those two cases.)
   - `test_self_dependency_fails`
   - `test_unregistered_adjacent_implementation_is_rejected`
   - `test_source_path_must_match_first_source_path`
@@ -93,14 +94,17 @@ criteria cover the recorded fixture, not the live gateway.
   - `OracleTests.test_mutated_threshold_breaks_a_case`
 - **AC-10 (R6)**: Under the fixture rules, secrets are redacted as recorded,
   prompt content cannot be an allowed telemetry key, a leaked canary is reported,
-  and blocked privacy classes always route to the local lane.
+  and blocked privacy classes route to the local lane, not a hosted one, when a
+  local adapter is available.
   - `OracleTests.test_redaction_cases_match_fixture_patterns`
   - `OracleTests.test_synthetic_secret_canary_is_redacted`
   - `OracleTests.test_private_data_never_selects_a_hosted_lane`
   - `FixtureIntegrityTests.test_content_key_cannot_be_allowed_in_telemetry`
   - `ExtractorTests.test_gateway_case_comparison_flags_leaks`
-- **AC-11 (R7)**: The fixture is rejected if a budget denial makes a provider
-  call, or if a denial reason is also classified as allowed.
+- **AC-11 (R7)**: The fixture is rejected if its `pre_provider_denial` record
+  allows a provider call, or if a monthly-guard denial reason is also classified
+  as allowed. The provider calls expected by individual gateway cases are not
+  checked offline.
   - `FixtureIntegrityTests.test_budget_denial_must_not_spend`
   - `FixtureIntegrityTests.test_budget_reason_classified_as_allow_fails`
 - **AC-12 (R9)**: The recorded decision is "accept parity evidence; no cutover".
